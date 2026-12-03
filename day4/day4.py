@@ -1,6 +1,3 @@
-
-
-
 1. # anagram PET 8
 
 s1 = input()
@@ -42,7 +39,7 @@ def trap(height):
     left_max = 0
     right_max = 0
     water = 0
-    
+     
     while left < right:
         if height[left] < height[right]:
             if height[left] >= left_max:
@@ -55,7 +52,7 @@ def trap(height):
             if height[right] >= right_max:
                 right_max = height[right]
             else:
-                water += left_right - height[right]
+                water += right_max - height[right]
             right -= 1
             
     return water
@@ -85,23 +82,19 @@ print(large)
 5. #second largest number in a list
 
 num = list(map(int, (input().split())))
-
 large = num[0]
-
 second_large = num[0]
-
 for i in num:
     if large < i:
         second_large = large
         large = i
     elif i > second_large and i != large:
-        second_large = i
-    
+        second_large = i    
 if large == second_large:
     print("no second large")
 else:
-    print("second_large", second_large)
-    
+    print("second large", second_large)
+    z
     
     
     
@@ -135,7 +128,7 @@ for i in s:
     if count[i] == 1:
         print("first non repeating charactor: ", i)
         break
-else:
+else:       
     print("no non repeating charactor")
     
     
@@ -150,7 +143,7 @@ for i in arr:
     count[i] = count.get(i, 0) + 1
     
 for i in arr:
-    if count[i] == 1:
+    if count[i] == 1: 
         print("first non repeating number: ", i)
         break
 else:
@@ -260,21 +253,22 @@ print("constant: ", constant)
 
 17. # check prime number or not
 
-n = int(input("Enter the number"))
+n = int(input("Enter the number: "))
 
 if n < 2:
     print("Not Prime")
 else:
-    prime =  True
+    prime = True
 
     for i in range(2, n):
-        if n%i == 0:
+        if n % i == 0:
             prime = False
             break
-if prime:
-    print("prime")
-else:
-    print("Not prime")    
+
+    if prime:
+        print("Prime")
+    else:
+        print("Not Prime")
     
     
 
@@ -288,12 +282,41 @@ for i in range(1, n+1):
 print("factorial",factorial)
 
 
+
+
 19. # sum of digits of a number
 
 n = int(input("Enter the number"))
 sum =0
-while n>0:
+while n>0:   
     digit = n%10
     sum = sum+digit
     n = n//10
 print(sum)
+
+
+//rotate a matrix 90 degree clockwise
+
+n = int(input("Enter matrix size: "))
+
+matrix = []
+
+print("Enter the matrix:")
+for i in range(n):
+    row = list(map(int, input().split()))
+    matrix.append(row)
+
+# Rotate 90 degree clockwise
+for i in range(n):
+    for j in range(i, n):
+        matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+
+for i in range(n):
+    matrix[i].reverse()
+
+print("Rotated matrix:")
+for row in matrix:
+    print(*row)
+    
+    
+    
