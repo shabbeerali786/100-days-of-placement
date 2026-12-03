@@ -7,7 +7,7 @@ This repository contains my daily placement preparation.
 ## Languages
 - C
 - Python
-- Java (Coming Soon)
+- Java
 
 ## Topics Covered
 - Arrays
