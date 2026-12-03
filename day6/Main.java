@@ -54,3 +54,17 @@ public class Main {
 
 
 
+// reverse a string
+
+import java.util.*;
+public class main{
+    public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    String n = sc.nextLine();
+    String rev = "";
+    for(int i=n.length()-1; i>=0; i--){
+        rev = rev+n.charAt(i);
+    }
+    System.out.print(rev);
+    }
+}
