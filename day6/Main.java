@@ -155,3 +155,36 @@ public class main{
         System.out.print(s_l);
     }
 }
+
+
+
+
+// find the second largest element in an array
+
+import java.util.*;
+public class main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i] = sc.nextInt();
+        }
+        int small = Integer.MAX_VALUE;
+        int second_small = Integer.MAX_VALUE;
+        for(int i=0; i<n; i++){
+            if(small > arr[i]){
+                second_small = small;
+                small = arr[i];
+            }else if(second_small > arr[i] && small != arr[i]){
+                second_small = arr[i];
+            }
+        }
+        if(Integer.MAX_VALUE == second_small){
+            System.out.print("NO second_small");
+        }else{
+        System.out.print(second_small);
+        }
+    }
+}
+
