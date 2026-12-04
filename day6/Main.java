@@ -97,3 +97,61 @@ public class main{
     }
 }
 }
+
+
+// find the maximum element in an array
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int max = arr[0];
+
+        for (int i = 1; i < n; i++) {
+            if (max < arr[i]) {
+                max = arr[i];
+            }
+        }
+
+        System.out.print(max);
+    }
+}
+
+
+
+
+// find the second largest element in an array
+
+import java.util.*;
+public class main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i] = sc.nextInt();
+        }
+        int large = arr[0];
+        int s_l = arr[0];
+        for(int i=0; i<n; i++){
+            if(large < arr[i]){
+                s_l = large;
+                large = arr[i];
+            }else if(s_l < arr[i] && large != arr[i]){
+                s_l = arr[i];
+            }
+        }
+        if(large == s_l){
+            System.out.print("NO");
+        }else
+        System.out.print(s_l);
+    }
+}
