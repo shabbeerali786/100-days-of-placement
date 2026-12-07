@@ -285,3 +285,51 @@ class Main {
         }
 }
 }
+
+
+
+
+
+
+//rotate an array to the left by K positions
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int k = sc.nextInt();
+
+        k = k % n; // Handle k greater than n
+
+        int[] temp = new int[k];
+
+        // Store first k elements
+        for (int i = 0; i < k; i++) {
+            temp[i] = arr[i];
+        }
+
+        // Shift remaining elements to the left
+        for (int i = k; i < n; i++) {
+            arr[i - k] = arr[i];
+        }
+
+        // Place stored elements at the end
+        for (int i = 0; i < k; i++) {
+            arr[n - k + i] = temp[i];
+        }
+
+        // Print array
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
