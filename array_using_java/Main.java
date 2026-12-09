@@ -1,0 +1,564 @@
+// Valid Parentheses using Stack
+
+import java.util.Scanner;
+import java.util.Stack;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        Stack<Character> stack = new Stack<>();
+
+        boolean valid = true;
+
+        String s = sc.nextLine();
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            }
+            else {
+                if (stack.isEmpty()) {
+                    valid = false;
+                    break;
+                }
+                else {
+                    char top = stack.pop();
+
+                    if ((ch == ')' && top != '(') ||
+                        (ch == '}' && top != '{') ||
+                        (ch == ']' && top != '[')) {
+
+                        valid = false;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            valid = false;
+        }
+
+        if (valid) {
+            System.out.println("Valid");
+        }
+        else {
+            System.out.println("Invalid");
+        }
+    }
+}
+
+
+
+// reverse a string
+
+import java.util.*;
+public class main{
+    public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    String n = sc.nextLine();
+    String rev = "";
+    for(int i=n.length()-1; i>=0; i--){
+        rev = rev+n.charAt(i);
+    }
+    System.out.print(rev);
+    }
+}
+
+ 
+
+// reverse an array
+
+import java.util.*;
+public class main{
+    public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    int n = sc.nextInt();
+    int[] arr = new int[n];
+    for(int i=0; i<n; i++){
+    arr[i] = sc.nextInt();
+    }
+        int left = 0;
+        int right = n-1;
+        while(left < right){
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
+        }
+        for(int i=0; i<n; i++){
+            System.out.print(arr[i]+" ");
+    }
+}
+}
+
+
+// find the maximum element in an array
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int max = arr[0];
+
+        for (int i = 1; i < n; i++) {
+            if (max < arr[i]) {
+                max = arr[i];
+            }
+        }
+
+        System.out.print(max);
+    }
+}
+
+
+
+
+// find the second largest element in an array
+
+import java.util.*;
+public class main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i] = sc.nextInt();
+        }
+        int large = arr[0];
+        int s_l = arr[0];
+        for(int i=0; i<n; i++){
+            if(large < arr[i]){
+                s_l = large;
+                large = arr[i];
+            }else if(s_l < arr[i] && large != arr[i]){
+                s_l = arr[i];
+            }
+        }
+        if(large == s_l){
+            System.out.print("NO");
+        }else
+        System.out.print(s_l);
+    }
+}
+
+
+
+
+// find the second smallest element in an array
+
+import java.util.*;
+public class main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i] = sc.nextInt();
+        }
+        int small = Integer.MAX_VALUE;
+        int second_small = Integer.MAX_VALUE;
+        for(int i=0; i<n; i++){
+            if(small > arr[i]){
+                second_small = small;
+                small = arr[i];
+            }else if(second_small > arr[i] && small != arr[i]){
+                second_small = arr[i];
+            }
+        }
+        if(Integer.MAX_VALUE == second_small){
+            System.out.print("NO second_small");
+        }else{
+        System.out.print(second_small);
+        }
+    }
+}
+
+
+
+// find the sum of all elements in an array
+
+import java.util.*;
+public class main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i] = sc.nextInt();
+        }
+        int sum = 0;
+        for(int i=0; i<n; i++){
+            sum += arr[i];
+        }
+        System.out.print(sum);
+    }
+}
+
+
+
+
+
+// find the average of all elements in an array
+
+import java.util.*;
+public class main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i] = sc.nextInt();
+        }
+        int sum = 0;
+        double avg = 0;
+        for(int i=0; i<n; i++){
+          sum += arr[i];
+        }
+          avg = (double) sum/n;
+        System.out.print(avg);
+      
+    }
+}
+
+// array left rotate by 1
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i]=sc.nextInt();
+        }
+        int temp = 0;
+        temp = arr[0];
+        for(int i=0; i<n-1; i++){
+            arr[i] = arr[i+1];
+        }
+        arr[n-1] = temp;
+
+        for(int i=0; i<n; i++){
+            System.out.print(arr[i]+" ");
+        }
+}
+}
+
+
+
+
+// array right rotate by 1
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i]=sc.nextInt();
+        }
+        int temp = 0;
+        temp = arr[n-1];
+        for(int i=n-1; i>0; i--){
+            arr[i] = arr[i-1];
+        }
+        arr[0] = temp;
+
+        for(int i=0; i<n; i++){
+            System.out.print(arr[i]+" ");
+        }
+}
+}
+
+
+
+
+
+
+//rotate an array to the left by K positions
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int k = sc.nextInt();
+
+        k = k % n; // Handle k greater than n
+
+        int[] temp = new int[k];
+
+        // Store first k elements
+        for (int i = 0; i < k; i++) {
+            temp[i] = arr[i];
+        }
+
+        // Shift remaining elements to the left
+        for (int i = k; i < n; i++) {
+            arr[i - k] = arr[i];
+        }
+
+        // Place stored elements at the end
+        for (int i = 0; i < k; i++) {
+            arr[n - k + i] = temp[i];
+        }
+
+        // Print array
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+
+
+
+//rotate an array to the right by K positions
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for(int i=0; i<n; i++){
+            arr[i] = sc.nextInt();
+        }
+
+        int k = sc.nextInt();
+        k = k % n;
+
+        int[] temp = new int[k];
+
+        // Store last k elements
+        for(int i=0; i<k; i++){
+            temp[i] = arr[n-k+i];
+        }
+
+        // Shift remaining elements right
+        for(int i=n-k-1; i>=0; i--){
+            arr[i+k] = arr[i];
+        }
+
+        // Place temp elements at beginning
+        for(int i=0; i<k; i++){
+            arr[i] = temp[i];
+        }
+
+        // Print array
+        for(int i=0; i<n; i++){
+            System.out.print(arr[i]+" ");
+        }
+    }
+}
+
+
+// array size illama input vaagurathu intha code la iruku
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String[] input = sc.nextLine().split(" ");
+        int n = input.length;
+
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i] = Integer.parseInt(input[i]);
+        }
+
+        int k = sc.nextInt();
+        k = k % n;
+
+        int[] temp = new int[k];
+
+        // Store last k elements
+        for (int i = 0; i < k; i++) {
+            temp[i] = arr[n - k + i];
+        }
+
+        // Shift remaining elements right
+        for (int i = n - k - 1; i >= 0; i--) {
+            arr[i + k] = arr[i];
+        }
+
+        // Place stored elements at beginning
+        for (int i = 0; i < k; i++) {
+            arr[i] = temp[i];
+        }
+
+        // Print array
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+
+
+
+// all zeros to move end
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        int[] temp = new int[n];
+
+        for(int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int index = 0;
+
+        for(int i=0; i<n; i++){
+            if(arr[i] != 0){
+                temp[index] = arr[i];
+                index++;
+            }
+        }
+        for(int i=0; i<n; i++){
+            System.out.print(temp[i]+" ");
+        
+        }
+    }
+}
+
+
+//remove duplicate form the array
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for(int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        HashSet<Integer> set = new HashSet<>();
+
+        for(int i=0; i<n; i++){
+            set.add(arr[i]);
+        }
+        for(int x : set){
+            System.out.print(x+" ");
+        }
+    }
+}
+
+//find the missing number in an array
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n-1];
+        int sum = 0;
+        for(int i = 0; i < n-1; i++) {
+            arr[i] = sc.nextInt();
+            sum = sum + arr[i];
+        }
+        int total = n*(n+1) / 2;
+        int missing = total - sum;
+        System.out.print(missing);
+    }
+}
+
+
+// find the duplicate number in an array
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+      
+        HashSet<Integer> set = new HashSet<>();
+        for(int i=0; i<n; i++){
+          if(set.contains(arr[i])){
+            System.out.print(arr[i]+" ");
+          }else{
+            set.add(arr[i]);
+        }
+        }
+    }
+} 
+
+--------------------------
+// same find the duplicate number in an array using HashMap
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for(int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        HashSet<Integer> set = new HashSet<>();
+        HashSet<Integer> duplicate = new HashSet<>();
+
+        for(int i = 0; i < n; i++) {
+            if(set.contains(arr[i])) {
+                duplicate.add(arr[i]);
+            } else {
+                set.add(arr[i]);
+            }
+        }
+
+        for(int num : duplicate) {
+            System.out.print(num + " ");
+        }
+    }
+}
+
