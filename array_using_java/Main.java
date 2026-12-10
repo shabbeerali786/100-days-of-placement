@@ -722,3 +722,59 @@ class Main {
         System.out.println(max);
     }
 }
+
+// Sort 0s, 1s and 2s
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for(int i=0; i<n; i++){
+            arr[i] = sc.nextInt();
+        }
+
+        int z_c = 0;
+        int o_c = 0;
+        int t_c = 0;
+
+        // Count 0s, 1s and 2s
+        for(int i=0; i<n; i++){
+            if(arr[i] == 0){
+                z_c++;
+            }
+            else if(arr[i] == 1){
+                o_c++;
+            }
+            else if(arr[i] == 2){
+                t_c++;
+            }
+        }
+
+        int index = 0;
+
+        // Insert zeros
+        for(int i=0; i<z_c; i++){
+            arr[index++] = 0;
+        }
+
+        // Insert ones
+        for(int i=0; i<o_c; i++){
+            arr[index++] = 1;
+        }
+
+        // Insert twos
+        for(int i=0; i<t_c; i++){
+            arr[index++] = 2;
+        }
+
+        // Print array
+        for(int i=0; i<n; i++){
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
