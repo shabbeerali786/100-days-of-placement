@@ -55,6 +55,33 @@ public class Main {
 
 
 
+
+//4.Convert String to Uppercase and Lowercase
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.next();
+        String r = "";
+        for(int i=0; i<s.length(); i++){
+            char ch = s.charAt(i);
+
+            if(Character.isUpperCase(ch)){
+                r = r+Character.toLowerCase(ch);
+                
+            }else{
+                r = r+Character.toUpperCase(ch);
+            }
+        }
+
+        System.out.print(r);
+    }
+}
+
+
+
+
 //4.Count Vowels and Consonants
 
 import java.util.Scanner;
@@ -88,35 +115,40 @@ public class Main {
 
 
 
-//4.Convert String to Uppercase and Lowercase
 
-import java.util.Scanner;
 
-public class Main {
-    public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
 
-        String s = sc.nextLine();
-        String result = "";
 
-        for (int i = 0; i < s.length(); i++) {
 
-            char ch = s.charAt(i);
 
-            String str = String.valueOf(ch);
 
-            if (str.equals(str.toUpperCase())) {
-                result = result + str.toLowerCase();
-            }
-            else {
-                result = result + str.toUpperCase();
-            }
-        }
 
-        System.out.println(result);
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -156,7 +188,7 @@ public class Main {
 
         char[] a = s1.toCharArray();
         char[] b = s2.toCharArray();
-
+ 
         Arrays.sort(a);
         Arrays.sort(b);
 
@@ -170,51 +202,52 @@ public class Main {
 
 
 
+// convert String to Lowercase
 
-//7.Convert String to Uppercase
-
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        String s = sc.nextLine();
-
-        String result = s.toUpperCase();
-
-        System.out.println(result);
-    }
+import java.util.*;
+class Main {
+public static void main (String[] args){
+    Scanner sc = new Scanner(System.in);
+    String s = sc.next().toLowerCase();
+    System.out.println(s);
 }
 
 
-//8.Convert String to Lowercase
-
-import java.util.Scanner;
-
-public class Main {
+// convert String to Uppercase
+import java.util.*;
+class Main {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.next().toUpperCase();
+        System.out.println(s);
+    }
 
+
+
+// Count Digits and Spaces in a String
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         String s = sc.nextLine();
-        String result = "";
 
-        for (int i = 0; i < s.length(); i++) {
+        int digits = 0, spaces = 0;
 
+        for(int i = 0; i < s.length(); i++) {
             char ch = s.charAt(i);
 
-            String str = String.valueOf(ch);
-
-            if (str.equals(str.toUpperCase())) {
-                result = result + str.toLowerCase();
+            if(ch >= '0' && ch <= '9') {
+                digits++;
             }
-            else {
-                result = result + str.toUpperCase();
+            else if(ch == ' ') {
+                spaces++;
             }
         }
 
-        System.out.println(result);
+        System.out.println("Digits: " + digits);
+        System.out.println("Spaces: " + spaces);
     }
 }
