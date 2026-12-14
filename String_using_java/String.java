@@ -224,6 +224,7 @@ class Main {
 
 
 
+
 // Count Digits and Spaces in a String
 
 import java.util.*;
@@ -249,5 +250,32 @@ class Main {
 
         System.out.println("Digits: " + digits);
         System.out.println("Spaces: " + spaces);
+    }
+}
+
+
+// Count Words in a String
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.nextLine().trim();
+
+        int count = 0;
+
+        for(int i = 0; i < s.length(); i++) {
+            if(s.charAt(i) == ' ') {
+                count++;
+            }
+        }
+
+        if(!s.isEmpty()) {
+            count++;
+        }
+
+        System.out.println(count);
     }
 }
