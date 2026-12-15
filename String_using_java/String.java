@@ -357,3 +357,34 @@ class Main {
 }     
     }
 }
+--------------------------------------
+i am happy 
+
+1257
+ 
+7  12343211   company asked questions
+
+/////////////////
+
+
+//remove duplicate characters from a string
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.nextLine();
+
+        LinkedHashSet<Character> set = new LinkedHashSet<>();
+
+        for(int i = 0; i < s.length(); i++) {
+            set.add(s.charAt(i));
+        }
+
+        for(char ch : set) {
+            System.out.print(ch);
+        }
+    }
+}
