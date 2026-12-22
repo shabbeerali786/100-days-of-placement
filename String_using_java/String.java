@@ -395,7 +395,7 @@ import java.util.*;
 class Main {
     public static void main(String[] args) {
         Scanner sc =new Scanner(System.in);
-        HashSet <Character> set = new HashSet<>();
+        
         String s1 = sc.nextLine().toLowerCase();
         String s2 = sc.nextLine().toLowerCase();
 
@@ -427,5 +427,45 @@ class Main {
         } else {
             System.out.println("Not Equal");
         }
+    }
+}
+
+//find first non-repeating character in a string
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        String s = sc.nextLine();
+
+        // Count characters
+        for(int i = 0; i < s.length(); i++) {
+
+            char c = s.charAt(i);
+
+            if(map.containsKey(c)) {
+                map.put(c, map.get(c) + 1);
+            } else {
+                map.put(c, 1);
+            }
+        }
+
+        // Find first non-repeating character
+        for(int i = 0; i < s.length(); i++) {
+
+            char c = s.charAt(i);
+
+            if(map.get(c) == 1) {
+                System.out.print(c);
+                return;
+            }
+        }
+
+        System.out.print("No non-repeating character");
     }
 }
