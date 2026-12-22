@@ -388,3 +388,25 @@ class Main {
         }
     }
 }
+
+
+// check anagram of two strings
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc =new Scanner(System.in);
+        HashSet <Character> set = new HashSet<>();
+        String s1 = sc.nextLine().toLowerCase();
+        String s2 = sc.nextLine().toLowerCase();
+
+        char[] a = s1.toCharArray();
+        char[] b = s2.toCharArray();
+        Arrays.sort(a);
+        Arrays.sort(b);
+            if(Arrays.equals(a, b)){
+                System.out.print("anagram");
+            }else{
+                System.out.print("not");
+            }
+        }
+    }
