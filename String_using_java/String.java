@@ -598,3 +598,22 @@ class Main {
         System.out.print(result);
     }
 }
+
+
+
+// remove special characters from string and another method s.replaceAll("[^a-zA-Z0-9]", "")
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        String store = "";
+        for(int i=0; i<s.length(); i++){
+            char c = s.charAt(i);
+            if(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9'){
+                store = store + c;
+            }
+        }
+        System.out.print(store);
+    }
+}
