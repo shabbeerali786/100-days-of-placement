@@ -585,3 +585,16 @@ class Main {
         System.out.println(small);
     }
 }
+
+// replace character in string
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        char old = sc.next().charAt(0);
+        char replace = sc.next().charAt(0);
+        String result = s.replace(old, replace);
+        System.out.print(result);
+    }
+}
