@@ -550,3 +550,20 @@ class Main {
 }   
 
 
+// find the large word in string
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        String[] word = s.split(" ");
+        String large = word[0];
+        for(int i=0; i<word.length; i++){
+            if(large.length() < word[i].length()){
+                large = word[i];
+            } 
+        }
+        System.out.println(large);
+    }
+}
